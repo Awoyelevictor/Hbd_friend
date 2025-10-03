@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Feyifunmi 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin: 0;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+    }
+
+    .message {
+      font-size: 1.4em;
+      margin-top: 15px;
+      max-width: 700px;
+      min-height: 70px;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      width: 100%;
+      height: 100%;
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 50px;
+      height: 70px;
+      border-radius: 50%;
+      background: #ff7eb9;
+      animation: floatUp 10s linear infinite;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0) rotate(0deg); }
+      to { transform: translateY(-120vh) rotate(360deg); }
+    }
+
+    audio { display: none; }
+  </style>
+</head>
+<body>
+  <h1>🎂 Happy Birthday Feyifunmi 🎂</h1>
+  <div class="message" id="typewriter"></div>
+
+  <canvas id="confetti"></canvas>
+
+  <audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-sunny.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // --- Typewriter Effect ---
+    const msg = "Wishing you a day filled with joy, laughter, and love 🎉✨. May all your dreams come true, Feyifunmi!";
+    let i = 0;
+    function typeWriter() {
+      if (i < msg.length) {
+        document.getElementById("typewriter").innerHTML += msg.charAt(i);
+        i++;
+        setTimeout(typeWriter, 80);
+      }
+    }
+    typeWriter();
+
+    // --- Confetti ---
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const confettis = [];
+
+    function ConfettiPiece() {
+      this.x = Math.random() * canvas.width;
+      this.y = Math.random() * canvas.height - canvas.height;
+      this.color = `hsl(${Math.random() * 360}, 100%, 50%)`;
+      this.size = Math.random() * 8 + 4;
+      this.speed = Math.random() * 3 + 2;
+    }
+
+    ConfettiPiece.prototype.update = function() {
+      this.y += this.speed;
+      if (this.y > canvas.height) {
+        this.y = -10;
+        this.x = Math.random() * canvas.width;
+      }
+    }
+
+    ConfettiPiece.prototype.draw = function() {
+      ctx.fillStyle = this.color;
+      ctx.fillRect(this.x, this.y, this.size, this.size);
+    }
+
+    for (let i = 0; i < 200; i++) {
+      confettis.push(new ConfettiPiece());
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confettis.forEach(c => {
+        c.update();
+        c.draw();
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // --- Floating Balloons ---
+    function createBalloon() {
+      const balloon = document.createElement("div");
+      balloon.classList.add("balloon");
+      balloon.style.left = Math.random() * 100 + "vw";
+      balloon.style.background = `hsl(${Math.random()*360},70%,60%)`;
+      balloon.style.animationDuration = (Math.random() * 5 + 7) + "s";
+      document.body.appendChild(balloon);
+
+      setTimeout(() => { balloon.remove(); }, 12000);
+    }
+    setInterval(createBalloon, 1500);
+
+    window.addEventListener("resize", () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
